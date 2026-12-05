@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Estadísticas Animalitos</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; margin: 0; padding: 15px; }
+        h1 { text-align: center; color: #333; font-size: 22px; }
+        .contenedor { display: flex; flex-direction: column; gap: 15px; max-width: 600px; margin: auto; }
+        .caja { background: white; padding: 15px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .caja h2 { margin-top: 0; color: #0056b3; border-bottom: 2px solid #eee; padding-bottom: 5px; font-size: 18px;}
+        ul { list-style: none; padding: 0; margin: 0; }
+        li { padding: 8px; border-bottom: 1px solid #eee; font-size: 16px; }
+        li:last-child { border-bottom: none; }
+        strong { color: #d9534f; }
+    </style>
+</head>
+<body>
+
+    <h1>Más Salidores (Últimos 30 Días)</h1>
+
+    <div class="contenedor">
+        <div class="caja">
+            <h2>Lotto Activo</h2>
+            <div id="resultado-Lotto-Activo">Cargando...</div>
+        </div>
+
+        <div class="caja">
+            <h2>Granjita</h2>
+            <div id="resultado-Granjita">Cargando...</div>
+        </div>
+
+        <div class="caja">
+            <h2>Ruleta Activa</h2>
+            <div id="resultado-Ruleta-Activa">Cargando...</div>
+        </div>
+    </div>
+
+    <script src="datos.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
