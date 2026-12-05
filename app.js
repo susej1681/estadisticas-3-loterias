@@ -28,13 +28,13 @@ function mostrarEstadisticas() {
         const contenedor = document.getElementById("resultado-" + lot.replace(" ", "-"));
         
         if (top.length === 0) {
-            contenedor.innerHTML = "<p>No hay datos recientes.</p>";
+            contenedor.innerHTML = "<p class='vacio'>No hay datos recientes.</p>";
             return;
         }
 
         let html = "<ul>";
         top.forEach(([animal, cantidad]) => {
-            html += `<li><strong>${animal}</strong> - Salidas: ${cantidad}</li>`;
+            html += `<li><span class="animal-nombre">${animal}</span> <span class="animal-cantidad">${cantidad} salidas</span></li>`;
         });
         html += "</ul>";
         contenedor.innerHTML = html;
