@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Top 3 Animalitos — Lotto Activo, Granjita y Ruleta Activa</title>
+  <title>Super Polla Inteligente & Top 3 Animalitos</title>
   <style>
     :root {
       --bg-body: #0b1120;
@@ -15,6 +15,7 @@
       --text-muted: #94a3b8;
       --accent-cyan: #38bdf8;
       --accent-gold: #fbbf24;
+      --accent-emerald: #34d399;
       --accent-badge: rgba(56, 189, 248, 0.14);
     }
 
@@ -57,6 +58,194 @@
       font-size: 0.95rem;
     }
 
+    /* --- SECCIÓN SUPER POLLA INTELIGENTE --- */
+    .super-polla-section {
+      max-width: 1320px;
+      margin: 0 auto 36px;
+      background: linear-gradient(180deg, #131c31 0%, #0f172a 100%);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .super-polla-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .super-polla-banner h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--accent-emerald);
+      letter-spacing: 0.5px;
+    }
+
+    .super-polla-reglas {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    #super-polla-container {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .polla-turno-bloque {
+      background: var(--bg-bloque);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .polla-turno-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #243247;
+    }
+
+    .polla-turno-titulo {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+    }
+
+    .polla-badge-top6 {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--accent-emerald);
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+
+    .polla-top6-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .polla-card {
+      background: var(--bg-animal);
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .polla-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-cyan);
+    }
+
+    .polla-card.racha-alta {
+      border-color: rgba(251, 191, 36, 0.65);
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.2);
+    }
+
+    .polla-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .polla-rank {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--bg-body);
+      background: var(--accent-gold);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .polla-score {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      background: var(--accent-badge);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .polla-card-body {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .polla-img {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      flex-shrink: 0;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.7);
+      padding: 4px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .polla-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .polla-nombre {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .polla-numero {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      background: var(--accent-badge);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+
+    .polla-metrics {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .polla-motivo {
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.65);
+      border-left: 3px solid var(--accent-emerald);
+      padding: 7px 10px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    /* --- SECCIÓN TOP 3 POR RANGOS --- */
     #bloques-container {
       max-width: 1320px;
       margin: 0 auto;
@@ -65,7 +254,6 @@
       gap: 28px;
     }
 
-    /* Cada uno de los 5 bloques (7, 15, 30, 45, 60 días) */
     .bloque-rango {
       background-color: var(--bg-bloque);
       border: 1px solid var(--border-color);
@@ -83,12 +271,8 @@
       margin-bottom: 16px;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border-color);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
     }
 
-    /* Contenedor de las 3 loterías dentro de cada bloque */
     .loterias-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -114,7 +298,6 @@
       border-bottom: 1px dashed #334155;
     }
 
-    /* 3 columnas internas para el Top 3 de cada lotería */
     .top3-columnas {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -122,7 +305,6 @@
       align-items: stretch;
     }
 
-    /* Columna individual de cada animalito */
     .animal-col {
       background-color: var(--bg-animal);
       border: 1px solid #334155;
@@ -191,6 +373,14 @@
     }
 
     @media (max-width: 1024px) {
+      .polla-top6-grid,
+      .loterias-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .polla-top6-grid,
       .loterias-grid {
         grid-template-columns: 1fr;
       }
@@ -200,6 +390,7 @@
       body {
         padding: 14px 10px;
       }
+      .super-polla-section,
       .bloque-rango {
         padding: 14px 12px;
       }
@@ -213,20 +404,24 @@
         width: 52px;
         height: 52px;
       }
-      .animal-nombre {
-        font-size: 0.76rem;
-      }
-      .animal-salidas {
-        font-size: 0.68rem;
-      }
     }
   </style>
 </head>
 <body>
   <header class="header">
-    <h1>TOP 3 ANIMALITOS POR RANGO DE DÍAS</h1>
-    <p>Lotto Activo • Granjita • Ruleta Activa (7, 15, 30, 45 y 60 días)</p>
+    <h1>SUPER POLLA INTELIGENTE &amp; TOP 3 ANIMALITOS</h1>
+    <p>Análisis por Turnos (Mañana / Tarde) y Rangos de 7, 15, 30, 45 y 60 días</p>
   </header>
+
+  <section class="super-polla-section" aria-label="Super Polla Inteligente">
+    <div class="super-polla-banner">
+      <h2>SUPER POLLA INTELIGENTE</h2>
+      <div class="super-polla-reglas">
+        Descarte: &gt;10d sin salir • Racha 3d (Peso 2, ≥2 salidas prioridad) • Historial 15d (Peso 1)
+      </div>
+    </div>
+    <div id="super-polla-container"></div>
+  </section>
 
   <main id="bloques-container"></main>
 
