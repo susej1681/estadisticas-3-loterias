@@ -109,6 +109,8 @@ function obtenerInfoAnimal(animalRaw) {
   };
 }
 
+// Prepara los registros asegurando que cada uno tenga turno asignado
+// (usa registro.hora si existe; si no existe, asigna turno por bloque horario diario)
 function prepararRegistrosConTurno(registros) {
   const contadorPorFechaLoteria = new Map();
 
@@ -129,6 +131,7 @@ function prepararRegistrosConTurno(registros) {
         const claveGrupo = `${item.fecha}|${loteria}`;
         const idx = contadorPorFechaLoteria.get(claveGrupo) || 0;
         contadorPorFechaLoteria.set(claveGrupo, idx + 1);
+        // Distribución estándar de sorteos del día: primeros 5 -> mañana, siguientes -> tarde
         if (idx < 5) turno = "manana";
         else if (idx >= 7 && idx <= 11) turno = "tarde";
         else turno = idx % 2 === 0 ? "manana" : "tarde";
@@ -147,6 +150,7 @@ function prepararRegistrosConTurno(registros) {
     .filter(Boolean);
 }
 
+// Calcula el Top 6 de Super Polla Inteligente para un turno específico
 function calcularSuperPollaTurno(registrosPreparados, turnoId, fechaReferenciaMs) {
   const limite15DiasMs = fechaReferenciaMs - 14 * UN_DIA_MS;
   const limite3DiasMs = fechaReferenciaMs - 2 * UN_DIA_MS;
@@ -185,6 +189,7 @@ function calcularSuperPollaTurno(registrosPreparados, turnoId, fechaReferenciaMs
   const candidatos = [];
 
   for (const entry of stats.values()) {
+    // 1. Filtro de Descarte: eliminar si lleva más de 10 días sin salir en el horario
     if (entry.ultimaSalidaMs < limiteDescarte10DiasMs) {
       continue;
     }
@@ -192,6 +197,8 @@ function calcularSuperPollaTurno(registrosPreparados, turnoId, fechaReferenciaMs
     const diasSinSalir = Math.max(0, Math.round((fechaReferenciaMs - entry.ultimaSalidaMs) / UN_DIA_MS));
     const rachaFuerte3d = entry.salidas3d >= 2;
 
+    // 2. Filtro de Racha Corta (Peso 2) + 3. Filtro de Historial (Peso 1)
+    // Prioriza fuertemente la racha reciente en los últimos 3 días sobre el acumulado histórico
     const pesoRacha = entry.salidas3d * 2 + (rachaFuerte3d ? 4 : 0);
     const pesoHistorial = entry.salidas15d * 1;
     const bonoFrescura = Math.max(0, 10 - diasSinSalir) * 0.25;
@@ -330,6 +337,8 @@ function renderizarSuperPolla(registrosPreparados, fechaMaxMs) {
     contenedor.appendChild(seccionTurno);
   }
 }
+
+// --- SECCIÓN TOP 3 POR RANGOS DE DÍAS (7, 15, 30, 45, 60) ---
 
 function calcularTop3(registros, loteriaNombre, dias, fechaReferenciaMs) {
   const limiteInferiorMs = fechaReferenciaMs - (dias - 1) * UN_DIA_MS;
