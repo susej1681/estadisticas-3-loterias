@@ -1,30 +1,78 @@
+// Tabla oficial de animalitos y números
 const TABLA_ANIMALES = {
-  "ballena": { numero: "00", slug: "ballena" }, "delfín": { numero: "0", slug: "delfin" }, "delfin": { numero: "0", slug: "delfin" },
-  "carnero": { numero: "01", slug: "carnero" }, "toro": { numero: "02", slug: "toro" }, "ciempiés": { numero: "03", slug: "ciempies" },
-  "ciempies": { numero: "03", slug: "ciempies" }, "alacrán": { numero: "04", slug: "alacran" }, "alacran": { numero: "04", slug: "alacran" },
-  "león": { numero: "05", slug: "leon" }, "leon": { numero: "05", slug: "leon" }, "rana": { numero: "06", slug: "rana" },
-  "perico": { numero: "07", slug: "perico" }, "ratón": { numero: "08", slug: "raton" }, "raton": { numero: "08", slug: "raton" },
-  "águila": { numero: "09", slug: "aguila" }, "aguila": { numero: "09", slug: "aguila" }, "tigre": { numero: "10", slug: "tigre" },
-  "gato": { numero: "11", slug: "gato" }, "caballo": { numero: "12", slug: "caballo" }, "mono": { numero: "13", slug: "mono" },
-  "paloma": { numero: "14", slug: "paloma" }, "zorro": { numero: "15", slug: "zorro" }, "oso": { numero: "16", slug: "oso" },
-  "pavo": { numero: "17", slug: "pavo" }, "burro": { numero: "18", slug: "burro" }, "chivo": { numero: "19", slug: "chivo" },
-  "cochino": { numero: "20", slug: "cochino" }, "gallo": { numero: "21", slug: "gallo" }, "camello": { numero: "22", slug: "camello" },
-  "cebra": { numero: "23", slug: "cebra" }, "iguana": { numero: "24", slug: "iguana" }, "gallina": { numero: "25", slug: "gallina" },
-  "vaca": { numero: "26", slug: "vaca" }, "perro": { numero: "27", slug: "perro" }, "zamuro": { numero: "28", slug: "zamuro" },
-  "elefante": { numero: "29", slug: "elefante" }, "caimán": { numero: "30", slug: "caiman" }, "caiman": { numero: "30", slug: "caiman" },
-  "lapa": { numero: "31", slug: "lapa" }, "ardilla": { numero: "32", slug: "ardilla" }, "pescado": { numero: "33", slug: "pescado" },
-  "venado": { numero: "34", slug: "venado" }, "jirafa": { numero: "35", slug: "jirafa" }, "culebra": { numero: "36", slug: "culebra" }
+  "ballena": { numero: "00", slug: "ballena" },
+  "delfín": { numero: "0", slug: "delfin" },
+  "delfin": { numero: "0", slug: "delfin" },
+  "carnero": { numero: "01", slug: "carnero" },
+  "toro": { numero: "02", slug: "toro" },
+  "ciempiés": { numero: "03", slug: "ciempies" },
+  "ciempies": { numero: "03", slug: "ciempies" },
+  "alacrán": { numero: "04", slug: "alacran" },
+  "alacran": { numero: "04", slug: "alacran" },
+  "león": { numero: "05", slug: "leon" },
+  "leon": { numero: "05", slug: "leon" },
+  "rana": { numero: "06", slug: "rana" },
+  "perico": { numero: "07", slug: "perico" },
+  "ratón": { numero: "08", slug: "raton" },
+  "raton": { numero: "08", slug: "raton" },
+  "águila": { numero: "09", slug: "aguila" },
+  "aguila": { numero: "09", slug: "aguila" },
+  "tigre": { numero: "10", slug: "tigre" },
+  "gato": { numero: "11", slug: "gato" },
+  "caballo": { numero: "12", slug: "caballo" },
+  "mono": { numero: "13", slug: "mono" },
+  "paloma": { numero: "14", slug: "paloma" },
+  "zorro": { numero: "15", slug: "zorro" },
+  "oso": { numero: "16", slug: "oso" },
+  "pavo": { numero: "17", slug: "pavo" },
+  "burro": { numero: "18", slug: "burro" },
+  "chivo": { numero: "19", slug: "chivo" },
+  "cochino": { numero: "20", slug: "cochino" },
+  "gallo": { numero: "21", slug: "gallo" },
+  "camello": { numero: "22", slug: "camello" },
+  "cebra": { numero: "23", slug: "cebra" },
+  "iguana": { numero: "24", slug: "iguana" },
+  "gallina": { numero: "25", slug: "gallina" },
+  "vaca": { numero: "26", slug: "vaca" },
+  "perro": { numero: "27", slug: "perro" },
+  "zamuro": { numero: "28", slug: "zamuro" },
+  "elefante": { numero: "29", slug: "elefante" },
+  "caimán": { numero: "30", slug: "caiman" },
+  "caiman": { numero: "30", slug: "caiman" },
+  "lapa": { numero: "31", slug: "lapa" },
+  "ardilla": { numero: "32", slug: "ardilla" },
+  "pescado": { numero: "33", slug: "pescado" },
+  "venado": { numero: "34", slug: "venado" },
+  "jirafa": { numero: "35", slug: "jirafa" },
+  "culebra": { numero: "36", slug: "culebra" }
 };
 
 const RANGOS_DIAS = [7, 15, 30, 45, 60];
 const LOTERIAS = ["Lotto Activo", "Granjita", "Ruleta Activa"];
+
+const TURNOS_POLLA = [
+  {
+    id: "manana",
+    titulo: "Turno Mañana (9:00 AM a 1:00 PM)",
+    horasPermitidas: new Set(["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM"])
+  },
+  {
+    id: "tarde",
+    titulo: "Turno Tarde (3:00 PM a 7:00 PM)",
+    horasPermitidas: new Set(["3:00 PM", "4:00 PM", "5:00 PM", "6:00 PM", "7:00 PM"])
+  }
+];
+
 const UN_DIA_MS = 24 * 60 * 60 * 1000;
 
 function parseFechaUTC(fechaStr) {
   if (!fechaStr) return NaN;
   const partes = String(fechaStr).trim().split("-");
   if (partes.length !== 3) return NaN;
-  return Date.UTC(Number(partes[0]), Number(partes[1]) - 1, Number(partes[2]));
+  const anio = Number(partes[0]);
+  const mes = Number(partes[1]) - 1;
+  const dia = Number(partes[2]);
+  return Date.UTC(anio, mes, dia);
 }
 
 function normalizarHora(horaRaw) {
@@ -32,7 +80,10 @@ function normalizarHora(horaRaw) {
   const limpia = String(horaRaw).trim().toUpperCase().replace(/\s+/g, " ");
   const match = limpia.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/);
   if (!match) return null;
-  return `${Number(match[1])}:${match[2]} ${match[3]}`;
+  const horaNum = Number(match[1]);
+  const minStr = match[2];
+  const periodo = match[3];
+  return `${horaNum}:${minStr} ${periodo}`;
 }
 
 function obtenerInfoAnimal(animalRaw) {
@@ -41,124 +92,306 @@ function obtenerInfoAnimal(animalRaw) {
   const nombreLimpio = matchParen ? matchParen[1].trim() : texto;
   const numeroExtraido = matchParen ? matchParen[2].trim() : null;
   const clave = nombreLimpio.toLowerCase();
+
   const meta = TABLA_ANIMALES[clave];
-  if (meta) return { nombre: nombreLimpio, numero: numeroExtraido || meta.numero, imagen: `img/${meta.slug}.png` };
-  return { nombre: nombreLimpio || "Desconocido", numero: numeroExtraido || "--", imagen: `img/${clave.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, "-")}.png` };
-}
-
-function prepararRegistros(lista) {
-  return lista.map(item => {
-    if (!item || !item.fecha || !item.animal) return null;
-    const fMs = parseFechaUTC(item.fecha);
-    if (Number.isNaN(fMs)) return null;
-    return { ...item, fMs, info: obtenerInfoAnimal(item.animal), horaNorm: normalizarHora(item.hora) };
-  }).filter(Boolean);
-}
-
-function calcularSuperPolla(registros, turno, fechaRefMs) {
-  const limite15 = fechaRefMs - 14 * UN_DIA_MS;
-  const limite3 = fechaRefMs - 2 * UN_DIA_MS;
-  const limiteDescarte = fechaRefMs - 10 * UN_DIA_MS;
-  const stats = new Map();
-
-  for (const reg of registros) {
-    const esManana = reg.horaNorm && ["8:00 AM", "9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM"].includes(reg.horaNorm);
-    const esTarde = reg.horaNorm && ["2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM", "6:00 PM", "7:00 PM"].includes(reg.horaNorm);
-    if (turno === "manana" && !esManana) continue;
-    if (turno === "tarde" && !esTarde) continue;
-    if (reg.fMs > fechaRefMs || reg.fMs < limite15) continue;
-
-    const key = `${reg.info.numero}|${reg.info.nombre.toLowerCase()}`;
-    if (!stats.has(key)) stats.set(key, { ...reg.info, salidas3d: 0, salidas15d: 0, ultima: -Infinity });
-    
-    const e = stats.get(key);
-    e.salidas15d += 1;
-    if (reg.fMs >= limite3) e.salidas3d += 1;
-    if (reg.fMs > e.ultima) e.ultima = reg.fMs;
+  if (meta) {
+    return {
+      nombre: nombreLimpio,
+      numero: numeroExtraido || meta.numero,
+      imagen: `img/${meta.slug}.png`
+    };
   }
 
-  let candidatos = Array.from(stats.values()).filter(e => e.ultima >= limiteDescarte);
-  candidatos.forEach(e => {
-    e.diasSin = Math.max(0, Math.round((fechaRefMs - e.ultima) / UN_DIA_MS));
-    e.racha = e.salidas3d >= 2;
-    e.score = Number((e.salidas3d * 2 + (e.racha ? 4 : 0) + e.salidas15d + Math.max(0, 10 - e.diasSin) * 0.25).toFixed(2));
+  return {
+    nombre: nombreLimpio || "Desconocido",
+    numero: numeroExtraido || "--",
+    imagen: `img/${clave.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, "-")}.png`
+  };
+}
+
+function prepararRegistrosConTurno(registros) {
+  const contadorPorFechaLoteria = new Map();
+
+  return registros
+    .map((item) => {
+      if (!item || !item.fecha || !item.animal) return null;
+      const fMs = parseFechaUTC(item.fecha);
+      if (Number.isNaN(fMs)) return null;
+
+      const loteria = item.loteria || "Lotto Activo";
+      const horaNorm = normalizarHora(item.hora);
+      let turno = null;
+
+      if (horaNorm) {
+        if (TURNOS_POLLA[0].horasPermitidas.has(horaNorm)) turno = "manana";
+        else if (TURNOS_POLLA[1].horasPermitidas.has(horaNorm)) turno = "tarde";
+      } else {
+        const claveGrupo = `${item.fecha}|${loteria}`;
+        const idx = contadorPorFechaLoteria.get(claveGrupo) || 0;
+        contadorPorFechaLoteria.set(claveGrupo, idx + 1);
+        if (idx < 5) turno = "manana";
+        else if (idx >= 7 && idx <= 11) turno = "tarde";
+        else turno = idx % 2 === 0 ? "manana" : "tarde";
+      }
+
+      const info = obtenerInfoAnimal(item.animal);
+      return {
+        fecha: item.fecha,
+        fMs,
+        loteria,
+        hora: horaNorm,
+        turno,
+        info
+      };
+    })
+    .filter(Boolean);
+}
+
+function calcularSuperPollaTurno(registrosPreparados, turnoId, fechaReferenciaMs) {
+  const limite15DiasMs = fechaReferenciaMs - 14 * UN_DIA_MS;
+  const limite3DiasMs = fechaReferenciaMs - 2 * UN_DIA_MS;
+  const limiteDescarte10DiasMs = fechaReferenciaMs - 10 * UN_DIA_MS;
+
+  const stats = new Map();
+
+  for (const reg of registrosPreparados) {
+    if (reg.turno !== turnoId) continue;
+    if (reg.fMs > fechaReferenciaMs || reg.fMs < limite15DiasMs) continue;
+
+    const key = `${reg.info.numero}|${reg.info.nombre.toLowerCase()}`;
+    if (!stats.has(key)) {
+      stats.set(key, {
+        nombre: reg.info.nombre,
+        numero: reg.info.numero,
+        imagen: reg.info.imagen,
+        salidas3d: 0,
+        salidas15d: 0,
+        ultimaSalidaMs: -Infinity,
+        loteriasVistas: new Set()
+      });
+    }
+
+    const entry = stats.get(key);
+    entry.salidas15d += 1;
+    if (reg.fMs >= limite3DiasMs) {
+      entry.salidas3d += 1;
+    }
+    if (reg.fMs > entry.ultimaSalidaMs) {
+      entry.ultimaSalidaMs = reg.fMs;
+    }
+    entry.loteriasVistas.add(reg.loteria);
+  }
+
+  const candidatos = [];
+
+  for (const entry of stats.values()) {
+    if (entry.ultimaSalidaMs < limiteDescarte10DiasMs) {
+      continue;
+    }
+
+    const diasSinSalir = Math.max(0, Math.round((fechaReferenciaMs - entry.ultimaSalidaMs) / UN_DIA_MS));
+    const rachaFuerte3d = entry.salidas3d >= 2;
+
+    const pesoRacha = entry.salidas3d * 2 + (rachaFuerte3d ? 4 : 0);
+    const pesoHistorial = entry.salidas15d * 1;
+    const bonoFrescura = Math.max(0, 10 - diasSinSalir) * 0.25;
+    const score = Number((pesoRacha + pesoHistorial + bonoFrescura).toFixed(2));
+
+    let motivo = "";
+    if (rachaFuerte3d && entry.salidas15d >= 3) {
+      motivo = `Racha fuerte en los últimos 3 días (${entry.salidas3d} salidas) y constante en 15 días (${entry.salidas15d}).`;
+    } else if (rachaFuerte3d) {
+      motivo = `Racha fuerte en los últimos 3 días (${entry.salidas3d} salidas en el turno).`;
+    } else if (entry.salidas3d === 1 && diasSinSalir <= 2) {
+      motivo = `Salida fresca en los últimos 3 días y ${entry.salidas15d} apariciones en 15 días.`;
+    } else {
+      motivo = `Activo en los últimos 10 días con ${entry.salidas15d} salidas en el turno (última hace ${diasSinSalir}d).`;
+    }
+
+    candidatos.push({
+      ...entry,
+      diasSinSalir,
+      rachaFuerte3d,
+      score,
+      motivo
+    });
+  }
+
+  candidatos.sort((a, b) => {
+    if (b.rachaFuerte3d !== a.rachaFuerte3d) return b.rachaFuerte3d ? 1 : -1;
+    if (b.salidas3d !== a.salidas3d) return b.salidas3d - a.salidas3d;
+    if (b.score !== a.score) return b.score - a.score;
+    if (b.ultimaSalidaMs !== a.ultimaSalidaMs) return b.ultimaSalidaMs - a.ultimaSalidaMs;
+    return Number(a.numero) - Number(b.numero);
   });
 
-  candidatos.sort((a, b) => (b.racha - a.racha) || (b.salidas3d - a.salidas3d) || (b.score - a.score) || (b.ultima - a.ultima));
   return candidatos.slice(0, 6);
 }
 
 function crearTarjetaPolla(item, puesto) {
   const card = document.createElement("article");
-  card.className = "polla-card";
-  card.innerHTML = `
-    <div class="polla-card-top"><span class="polla-rank">#${puesto}</span><span class="polla-score">PTS: ${item.score}</span></div>
-    <div class="polla-card-body">
-      <img class="polla-img" src="${item.imagen}" onerror="this.style.display='none'">
-      <div class="polla-info">
-        <div class="polla-nombre">${item.nombre}</div>
-        <span class="polla-numero">N° ${item.numero}</span>
-        <div class="polla-metrics">3D: ${item.salidas3d} | 15D: ${item.salidas15d} | Últ: ${item.diasSin}d</div>
-      </div>
-    </div>
-    <p class="polla-motivo">${item.racha ? 'Racha fuerte: ' : 'Activo: '}${item.salidas15d} salidas en el turno.</p>
-  `;
+  card.className = `polla-card ${item.rachaFuerte3d ? "racha-alta" : ""}`;
+
+  const topRow = document.createElement("div");
+  topRow.className = "polla-card-top";
+
+  const rankBadge = document.createElement("span");
+  rankBadge.className = "polla-rank";
+  rankBadge.textContent = `#${puesto}`;
+
+  const scoreBadge = document.createElement("span");
+  scoreBadge.className = "polla-score";
+  scoreBadge.textContent = `PTS: ${item.score}`;
+
+  topRow.append(rankBadge, scoreBadge);
+
+  const bodyRow = document.createElement("div");
+  bodyRow.className = "polla-card-body";
+
+  const imgEl = document.createElement("img");
+  imgEl.className = "polla-img";
+  imgEl.src = item.imagen;
+  imgEl.alt = `${item.nombre} (${item.numero})`;
+  imgEl.loading = "lazy";
+  imgEl.onerror = function () {
+    this.style.display = "none";
+  };
+
+  const infoCol = document.createElement("div");
+  infoCol.className = "polla-info";
+
+  const nombreEl = document.createElement("div");
+  nombreEl.className = "polla-nombre";
+  nombreEl.textContent = item.nombre;
+
+  const numeroEl = document.createElement("span");
+  numeroEl.className = "polla-numero";
+  numeroEl.textContent = `N° ${item.numero}`;
+
+  const metricsEl = document.createElement("div");
+  metricsEl.className = "polla-metrics";
+  metricsEl.textContent = `3D: ${item.salidas3d} | 15D: ${item.salidas15d} | Últ: ${item.diasSinSalir}d`;
+
+  infoCol.append(nombreEl, numeroEl, metricsEl);
+  bodyRow.append(imgEl, infoCol);
+
+  const motivoEl = document.createElement("p");
+  motivoEl.className = "polla-motivo";
+  motivoEl.textContent = item.motivo;
+
+  card.append(topRow, bodyRow, motivoEl);
   return card;
 }
 
-function renderizarSuperPolla(registros, fechaMaxMs) {
-  const container = document.getElementById("super-polla-container");
-  if (!container) return;
-  container.innerHTML = "";
+function renderizarSuperPolla(registrosPreparados, fechaMaxMs) {
+  const contenedor = document.getElementById("super-polla-container");
+  if (!contenedor) return;
+  contenedor.innerHTML = "";
 
-  const turnos = [
-    { id: "manana", titulo: "Turno Mañana (9:00 AM a 1:00 PM)" },
-    { id: "tarde", titulo: "Turno Tarde (3:00 PM a 7:00 PM)" }
-  ];
+  if (registrosPreparados.length === 0) {
+    contenedor.innerHTML = `<p class="vacio-msg">Sin datos suficientes para calcular Super Polla Inteligente.</p>`;
+    return;
+  }
 
-  for (const turno of turnos) {
-    const bloque = document.createElement("div");
-    bloque.className = "polla-turno-bloque";
-    bloque.innerHTML = `<h3 class="polla-turno-titulo">${turno.titulo}</h3>`;
-    const grid = document.createElement("div");
-    grid.className = "polla-top6-grid";
-    const top = calcularSuperPolla(registros, turno.id, fechaMaxMs);
-    
-    if (top.length === 0) {
-      grid.innerHTML = `<div class="sin-datos">No hay animales activos en este turno.</div>`;
+  for (const turno of TURNOS_POLLA) {
+    const seccionTurno = document.createElement("div");
+    seccionTurno.className = "polla-turno-bloque";
+
+    const headerTurno = document.createElement("div");
+    headerTurno.className = "polla-turno-header";
+
+    const tituloTurno = document.createElement("h3");
+    tituloTurno.className = "polla-turno-titulo";
+    tituloTurno.textContent = turno.titulo;
+
+    const badgeTop = document.createElement("span");
+    badgeTop.className = "polla-badge-top6";
+    badgeTop.textContent = "TOP 6 RECOMENDADOS";
+
+    headerTurno.append(tituloTurno, badgeTop);
+    seccionTurno.appendChild(headerTurno);
+
+    const gridTop6 = document.createElement("div");
+    gridTop6.className = "polla-top6-grid";
+
+    const top6 = calcularSuperPollaTurno(registrosPreparados, turno.id, fechaMaxMs);
+    if (top6.length === 0) {
+      const vacio = document.createElement("div");
+      vacio.className = "sin-datos";
+      vacio.textContent = "No hay animales activos dentro del filtro de ≤ 10 días en este turno.";
+      gridTop6.appendChild(vacio);
     } else {
-      top.forEach((item, i) => grid.appendChild(crearTarjetaPolla(item, i + 1)));
+      top6.forEach((item, idx) => {
+        gridTop6.appendChild(crearTarjetaPolla(item, idx + 1));
+      });
     }
-    bloque.appendChild(grid);
-    container.appendChild(bloque);
+
+    seccionTurno.appendChild(gridTop6);
+    contenedor.appendChild(seccionTurno);
   }
 }
 
 function calcularTop3(registros, loteriaNombre, dias, fechaReferenciaMs) {
   const limiteInferiorMs = fechaReferenciaMs - (dias - 1) * UN_DIA_MS;
   const conteo = new Map();
+
   for (const item of registros) {
-    if (item.loteria !== loteriaNombre) continue;
-    if (item.fMs >= limiteInferiorMs && item.fMs <= fechaReferenciaMs) {
-      const llave = `${item.info.numero}|${item.info.nombre.toLowerCase()}`;
+    if (!item || item.loteria !== loteriaNombre) continue;
+    const fMs = parseFechaUTC(item.fecha);
+    if (Number.isNaN(fMs)) continue;
+    if (fMs >= limiteInferiorMs && fMs <= fechaReferenciaMs) {
+      const info = obtenerInfoAnimal(item.animal);
+      const llave = `${info.numero}|${info.nombre.toLowerCase()}`;
       const actual = conteo.get(llave);
-      if (actual) actual.salidas += 1;
-      else conteo.set(llave, { ...item.info, salidas: 1 });
+      if (actual) {
+        actual.salidas += 1;
+      } else {
+        conteo.set(llave, {
+          nombre: info.nombre,
+          numero: info.numero,
+          imagen: info.imagen,
+          salidas: 1
+        });
+      }
     }
   }
-  const ordenados = Array.from(conteo.values()).sort((a, b) => b.salidas - a.salidas || Number(a.numero) - Number(b.numero));
-  return ordenados.length > 3 ? ordenados.filter(e => e.salidas >= ordenados[2].salidas) : ordenados;
+
+  const ordenados = Array.from(conteo.values()).sort((a, b) => {
+    if (b.salidas !== a.salidas) return b.salidas - a.salidas;
+    return Number(a.numero) - Number(b.numero);
+  });
+
+  if (ordenados.length <= 3) return ordenados;
+  const umbralTercerLugar = ordenados[2].salidas;
+  return ordenados.filter((entry) => entry.salidas >= umbralTercerLugar);
 }
 
 function crearTarjetaAnimal(animalObj) {
   const col = document.createElement("div");
   col.className = "animal-col";
-  col.innerHTML = `
-    <div class="animal-nombre">${animalObj.nombre}</div>
-    <div class="animal-numero">${animalObj.numero}</div>
-    <img class="animal-img" src="${animalObj.imagen}" onerror="this.style.display='none'">
-    <div class="animal-salidas">SALIDAS: ${animalObj.salidas}</div>
-  `;
+
+  const nombreEl = document.createElement("div");
+  nombreEl.className = "animal-nombre";
+  nombreEl.textContent = animalObj.nombre;
+
+  const numeroEl = document.createElement("div");
+  numeroEl.className = "animal-numero";
+  numeroEl.textContent = animalObj.numero;
+
+  const imgEl = document.createElement("img");
+  imgEl.className = "animal-img";
+  imgEl.src = animalObj.imagen;
+  imgEl.alt = `${animalObj.nombre} (${animalObj.numero})`;
+  imgEl.loading = "lazy";
+  imgEl.onerror = function () {
+    this.style.display = "none";
+  };
+
+  const salidasEl = document.createElement("div");
+  salidasEl.className = "animal-salidas";
+  salidasEl.textContent = `SALIDAS: ${animalObj.salidas}`;
+
+  col.append(nombreEl, numeroEl, imgEl, salidasEl);
   return col;
 }
 
@@ -168,37 +401,63 @@ function renderizarDashboard() {
   contenedor.innerHTML = "";
 
   const listaResultados = typeof resultados !== "undefined" && Array.isArray(resultados) ? resultados : [];
-  if (listaResultados.length === 0) return;
+  if (listaResultados.length === 0) {
+    contenedor.innerHTML = `<p class="vacio-msg">No hay datos cargados en <code>resultados</code>.</p>`;
+    renderizarSuperPolla([], NaN);
+    return;
+  }
 
-  const registros = prepararRegistros(listaResultados);
   let fechaMaxMs = -Infinity;
-  registros.forEach(r => { if (r.fMs > fechaMaxMs) fechaMaxMs = r.fMs; });
+  for (const r of listaResultados) {
+    const ms = parseFechaUTC(r.fecha);
+    if (!Number.isNaN(ms) && ms > fechaMaxMs) {
+      fechaMaxMs = ms;
+    }
+  }
 
-  renderizarSuperPolla(registros, fechaMaxMs);
+  const registrosPreparados = prepararRegistrosConTurno(listaResultados);
+  renderizarSuperPolla(registrosPreparados, fechaMaxMs);
 
   for (const dias of RANGOS_DIAS) {
     const bloque = document.createElement("section");
     bloque.className = "bloque-rango";
-    bloque.innerHTML = `<h2 class="bloque-titulo">ÚLTIMOS ${dias} DÍAS</h2>`;
+
+    const tituloBloque = document.createElement("h2");
+    tituloBloque.className = "bloque-titulo";
+    tituloBloque.textContent = `ÚLTIMOS ${dias} DÍAS`;
+    bloque.appendChild(tituloBloque);
+
     const gridLoteria = document.createElement("div");
     gridLoteria.className = "loterias-grid";
 
     for (const loteria of LOTERIAS) {
       const cardLoteria = document.createElement("div");
       cardLoteria.className = "loteria-card";
-      cardLoteria.innerHTML = `<h3 class="loteria-titulo">${loteria}</h3>`;
+
+      const subtitulo = document.createElement("h3");
+      subtitulo.className = "loteria-titulo";
+      subtitulo.textContent = loteria;
+      cardLoteria.appendChild(subtitulo);
+
       const top3Grid = document.createElement("div");
       top3Grid.className = "top3-columnas";
-      const topAnimals = calcularTop3(registros, loteria, dias, fechaMaxMs);
-      
+
+      const topAnimals = calcularTop3(listaResultados, loteria, dias, fechaMaxMs);
       if (topAnimals.length === 0) {
-        top3Grid.innerHTML = `<div class="sin-datos">Sin salidas</div>`;
+        const sinDatos = document.createElement("div");
+        sinDatos.className = "sin-datos";
+        sinDatos.textContent = "Sin salidas en este rango";
+        top3Grid.appendChild(sinDatos);
       } else {
-        topAnimals.forEach(animal => top3Grid.appendChild(crearTarjetaAnimal(animal)));
+        for (const animal of topAnimals) {
+          top3Grid.appendChild(crearTarjetaAnimal(animal));
+        }
       }
+
       cardLoteria.appendChild(top3Grid);
       gridLoteria.appendChild(cardLoteria);
     }
+
     bloque.appendChild(gridLoteria);
     contenedor.appendChild(bloque);
   }
