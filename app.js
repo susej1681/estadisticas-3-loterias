@@ -75,6 +75,11 @@ function parseFechaUTC(fechaStr) {
   return Date.UTC(anio, mes, dia);
 }
 
+function esDomingoUTC(fechaMs) {
+  if (Number.isNaN(fechaMs)) return false;
+  return new Date(fechaMs).getUTCDay() === 0;
+}
+
 function normalizarHora(horaRaw) {
   if (!horaRaw) return null;
   const limpia = String(horaRaw).trim().toUpperCase().replace(/\s+/g, " ");
@@ -147,8 +152,8 @@ function prepararRegistrosConTurno(registros) {
     .filter(Boolean);
 }
 
-function calcularSuperPollaTurno(registrosPreparados, turnoId, fechaReferenciaMs) {
-  const limite15DiasMs = fechaReferenciaMs - 14 * UN_DIA_MS;
+function evaluarCandidatosTurnoEnVentana(registrosPreparados, turnoId, fechaReferenciaMs, diasVentana, etiquetaVentana) {
+  const limiteVentanaMs = fechaReferenciaMs - (diasVentana - 1) * UN_DIA_MS;
   const limite3DiasMs = fechaReferenciaMs - 2 * UN_DIA_MS;
   const limiteDescarte10DiasMs = fechaReferenciaMs - 10 * UN_DIA_MS;
 
@@ -156,7 +161,7 @@ function calcularSuperPollaTurno(registrosPreparados, turnoId, fechaReferenciaMs
 
   for (const reg of registrosPreparados) {
     if (reg.turno !== turnoId) continue;
-    if (reg.fMs > fechaReferenciaMs || reg.fMs < limite15DiasMs) continue;
+    if (reg.fMs > fechaReferenciaMs || reg.fMs < limiteVentanaMs) continue;
 
     const key = `${reg.info.numero}|${reg.info.nombre.toLowerCase()}`;
     if (!stats.has(key)) {
@@ -165,14 +170,14 @@ function calcularSuperPollaTurno(registrosPreparados, turnoId, fechaReferenciaMs
         numero: reg.info.numero,
         imagen: reg.info.imagen,
         salidas3d: 0,
-        salidas15d: 0,
+        salidasVentana: 0,
         ultimaSalidaMs: -Infinity,
         loteriasVistas: new Set()
       });
     }
 
     const entry = stats.get(key);
-    entry.salidas15d += 1;
+    entry.salidasVentana += 1;
     if (reg.fMs >= limite3DiasMs) {
       entry.salidas3d += 1;
     }
@@ -185,6 +190,7 @@ function calcularSuperPollaTurno(registrosPreparados, turnoId, fechaReferenciaMs
   const candidatos = [];
 
   for (const entry of stats.values()) {
+    // Filtro de descarte: eliminar si lleva más de 10 días sin salir en el horario
     if (entry.ultimaSalidaMs < limiteDescarte10DiasMs) {
       continue;
     }
@@ -193,23 +199,25 @@ function calcularSuperPollaTurno(registrosPreparados, turnoId, fechaReferenciaMs
     const rachaFuerte3d = entry.salidas3d >= 2;
 
     const pesoRacha = entry.salidas3d * 2 + (rachaFuerte3d ? 4 : 0);
-    const pesoHistorial = entry.salidas15d * 1;
+    const pesoHistorial = entry.salidasVentana * 1;
     const bonoFrescura = Math.max(0, 10 - diasSinSalir) * 0.25;
     const score = Number((pesoRacha + pesoHistorial + bonoFrescura).toFixed(2));
 
     let motivo = "";
-    if (rachaFuerte3d && entry.salidas15d >= 3) {
-      motivo = `Racha fuerte en los últimos 3 días (${entry.salidas3d} salidas) y constante en 15 días (${entry.salidas15d}).`;
+    if (rachaFuerte3d && entry.salidasVentana >= 3) {
+      motivo = `Racha fuerte en los últimos 3 días (${entry.salidas3d} salidas) y constante en ${etiquetaVentana} (${entry.salidasVentana}).`;
     } else if (rachaFuerte3d) {
       motivo = `Racha fuerte en los últimos 3 días (${entry.salidas3d} salidas en el turno).`;
     } else if (entry.salidas3d === 1 && diasSinSalir <= 2) {
-      motivo = `Salida fresca en los últimos 3 días y ${entry.salidas15d} apariciones en 15 días.`;
+      motivo = `Salida fresca en los últimos 3 días y ${entry.salidasVentana} apariciones en ${etiquetaVentana}.`;
     } else {
-      motivo = `Activo en los últimos 10 días con ${entry.salidas15d} salidas en el turno (última hace ${diasSinSalir}d).`;
+      motivo = `Activo en los últimos 10 días con ${entry.salidasVentana} salidas en ${etiquetaVentana} (última hace ${diasSinSalir}d).`;
     }
 
     candidatos.push({
       ...entry,
+      salidas15d: entry.salidasVentana,
+      etiquetaVentana,
       diasSinSalir,
       rachaFuerte3d,
       score,
@@ -225,7 +233,40 @@ function calcularSuperPollaTurno(registrosPreparados, turnoId, fechaReferenciaMs
     return Number(a.numero) - Number(b.numero);
   });
 
-  return candidatos.slice(0, 6);
+  return candidatos;
+}
+
+function calcularSuperPollaTurno(registrosPreparados, turnoId, fechaReferenciaMs) {
+  const top15 = evaluarCandidatosTurnoEnVentana(registrosPreparados, turnoId, fechaReferenciaMs, 15, "15 días");
+
+  if (turnoId !== "tarde") {
+    return top15.slice(0, 6);
+  }
+
+  const hayTardeHoy = registrosPreparados.some(
+    (reg) => reg.turno === "tarde" && reg.fMs === fechaReferenciaMs
+  );
+
+  // Si no hay datos de la tarde de hoy o hay menos de 6 candidatos en 15 días,
+  // busca en el historial de los últimos 30 días de la tarde (con filtro > 10 días)
+  if (!hayTardeHoy || top15.length < 6) {
+    const top30 = evaluarCandidatosTurnoEnVentana(registrosPreparados, "tarde", fechaReferenciaMs, 30, "30 días");
+    const combinados = [...top15];
+    const vistos = new Set(combinados.map((item) => `${item.numero}|${item.nombre.toLowerCase()}`));
+
+    for (const cand of top30) {
+      const clave = `${cand.numero}|${cand.nombre.toLowerCase()}`;
+      if (!vistos.has(clave)) {
+        vistos.add(clave);
+        combinados.push(cand);
+      }
+      if (combinados.length >= 6) break;
+    }
+
+    return combinados.slice(0, 6);
+  }
+
+  return top15.slice(0, 6);
 }
 
 function crearTarjetaPolla(item, puesto) {
@@ -268,9 +309,10 @@ function crearTarjetaPolla(item, puesto) {
   numeroEl.className = "polla-numero";
   numeroEl.textContent = `N° ${item.numero}`;
 
+  const etiquetaHist = item.etiquetaVentana === "30 días" ? "30D" : "15D";
   const metricsEl = document.createElement("div");
   metricsEl.className = "polla-metrics";
-  metricsEl.textContent = `3D: ${item.salidas3d} | 15D: ${item.salidas15d} | Últ: ${item.diasSinSalir}d`;
+  metricsEl.textContent = `3D: ${item.salidas3d} | ${etiquetaHist}: ${item.salidas15d} | Últ: ${item.diasSinSalir}d`;
 
   infoCol.append(nombreEl, numeroEl, metricsEl);
   bodyRow.append(imgEl, infoCol);
@@ -293,6 +335,8 @@ function renderizarSuperPolla(registrosPreparados, fechaMaxMs) {
     return;
   }
 
+  const esDomingo = esDomingoUTC(fechaMaxMs);
+
   for (const turno of TURNOS_POLLA) {
     const seccionTurno = document.createElement("div");
     seccionTurno.className = "polla-turno-bloque";
@@ -306,10 +350,19 @@ function renderizarSuperPolla(registrosPreparados, fechaMaxMs) {
 
     const badgeTop = document.createElement("span");
     badgeTop.className = "polla-badge-top6";
-    badgeTop.textContent = "TOP 6 RECOMENDADOS";
+    badgeTop.textContent = turno.id === "tarde" && esDomingo ? "DOMINGO" : "TOP 6 RECOMENDADOS";
 
     headerTurno.append(tituloTurno, badgeTop);
     seccionTurno.appendChild(headerTurno);
+
+    if (turno.id === "tarde" && esDomingo) {
+      const msgDomingo = document.createElement("p");
+      msgDomingo.className = "vacio-msg";
+      msgDomingo.textContent = "Los domingos no hay sorteo en la tarde";
+      seccionTurno.appendChild(msgDomingo);
+      contenedor.appendChild(seccionTurno);
+      continue;
+    }
 
     const gridTop6 = document.createElement("div");
     gridTop6.className = "polla-top6-grid";
