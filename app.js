@@ -1,4 +1,3 @@
-// Tabla oficial de animalitos y números
 const TABLA_ANIMALES = {
   "ballena": { numero: "00", slug: "ballena" }, "delfín": { numero: "0", slug: "delfin" }, "delfin": { numero: "0", slug: "delfin" },
   "carnero": { numero: "01", slug: "carnero" }, "toro": { numero: "02", slug: "toro" }, "ciempiés": { numero: "03", slug: "ciempies" },
@@ -47,8 +46,8 @@ function obtenerInfoAnimal(animalRaw) {
   return { nombre: nombreLimpio || "Desconocido", numero: numeroExtraido || "--", imagen: `img/${clave.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, "-")}.png` };
 }
 
-function prepararRegistros(registros) {
-  return registros.map(item => {
+function prepararRegistros(lista) {
+  return lista.map(item => {
     if (!item || !item.fecha || !item.animal) return null;
     const fMs = parseFechaUTC(item.fecha);
     if (Number.isNaN(fMs)) return null;
@@ -56,73 +55,61 @@ function prepararRegistros(registros) {
   }).filter(Boolean);
 }
 
-function evaluarTurno(registros, turno, fechaRefMs, diasVentana) {
-  const limiteMs = fechaRefMs - (diasVentana - 1) * UN_DIA_MS;
-  const limite3d = fechaRefMs - 2 * UN_DIA_MS;
+function calcularSuperPolla(registros, turno, fechaRefMs) {
+  const limite15 = fechaRefMs - 14 * UN_DIA_MS;
+  const limite3 = fechaRefMs - 2 * UN_DIA_MS;
   const limiteDescarte = fechaRefMs - 10 * UN_DIA_MS;
   const stats = new Map();
 
   for (const reg of registros) {
-    const esManana = reg.horaNorm && ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM"].includes(reg.horaNorm);
-    const esTarde = reg.horaNorm && ["3:00 PM", "4:00 PM", "5:00 PM", "6:00 PM", "7:00 PM"].includes(reg.horaNorm);
-    
-    // Si no tiene hora válida, descartamos para no confundir turnos
+    const esManana = reg.horaNorm && ["8:00 AM", "9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM"].includes(reg.horaNorm);
+    const esTarde = reg.horaNorm && ["2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM", "6:00 PM", "7:00 PM"].includes(reg.horaNorm);
     if (turno === "manana" && !esManana) continue;
     if (turno === "tarde" && !esTarde) continue;
-    if (reg.fMs > fechaRefMs || reg.fMs < limiteMs) continue;
+    if (reg.fMs > fechaRefMs || reg.fMs < limite15) continue;
 
     const key = `${reg.info.numero}|${reg.info.nombre.toLowerCase()}`;
-    if (!stats.has(key)) stats.set(key, { ...reg.info, salidas3d: 0, salidasTotal: 0, ultima: -Infinity });
+    if (!stats.has(key)) stats.set(key, { ...reg.info, salidas3d: 0, salidas15d: 0, ultima: -Infinity });
     
     const e = stats.get(key);
-    e.salidasTotal += 1;
-    if (reg.fMs >= limite3d) e.salidas3d += 1;
+    e.salidas15d += 1;
+    if (reg.fMs >= limite3) e.salidas3d += 1;
     if (reg.fMs > e.ultima) e.ultima = reg.fMs;
   }
 
   let candidatos = Array.from(stats.values()).filter(e => e.ultima >= limiteDescarte);
-  
   candidatos.forEach(e => {
     e.diasSin = Math.max(0, Math.round((fechaRefMs - e.ultima) / UN_DIA_MS));
-    e.score = (e.salidas3d * 2) + e.salidasTotal + Math.max(0, 10 - e.diasSin) * 0.25;
     e.racha = e.salidas3d >= 2;
+    e.score = Number((e.salidas3d * 2 + (e.racha ? 4 : 0) + e.salidas15d + Math.max(0, 10 - e.diasSin) * 0.25).toFixed(2));
   });
 
-  candidatos.sort((a, b) => (b.racha - a.racha) || (b.score - a.score) || (b.ultima - a.ultima));
-  return candidatos;
+  candidatos.sort((a, b) => (b.racha - a.racha) || (b.salidas3d - a.salidas3d) || (b.score - a.score) || (b.ultima - a.ultima));
+  return candidatos.slice(0, 6);
 }
 
-function crearTarjeta(item, puesto) {
+function crearTarjetaPolla(item, puesto) {
   const card = document.createElement("article");
   card.className = "polla-card";
   card.innerHTML = `
-    <div class="polla-card-top" style="display:flex; justify-content:space-between; width:100%; margin-bottom:5px;">
-      <span class="polla-rank">#${puesto}</span>
-      <span class="polla-score">PTS: ${item.score.toFixed(2)}</span>
-    </div>
-    <div class="polla-card-body" style="display:flex; align-items:center; gap:10px; text-align:left;">
-      <img class="polla-img" src="${item.imagen}" style="width:40px; height:40px; object-fit:contain;" onerror="this.style.display='none'">
+    <div class="polla-card-top"><span class="polla-rank">#${puesto}</span><span class="polla-score">PTS: ${item.score}</span></div>
+    <div class="polla-card-body">
+      <img class="polla-img" src="${item.imagen}" onerror="this.style.display='none'">
       <div class="polla-info">
-        <div class="polla-nombre" style="font-weight:bold;">${item.nombre}</div>
-        <div style="font-size:0.8rem; color:#38bdf8;">N° ${item.numero}</div>
-        <div class="polla-metrics" style="font-size:0.7rem; color:#94a3b8;">3D: ${item.salidas3d} | Total: ${item.salidasTotal} | Últ: ${item.diasSin}d</div>
+        <div class="polla-nombre">${item.nombre}</div>
+        <span class="polla-numero">N° ${item.numero}</span>
+        <div class="polla-metrics">3D: ${item.salidas3d} | 15D: ${item.salidas15d} | Últ: ${item.diasSin}d</div>
       </div>
     </div>
-    <p class="polla-motivo" style="font-size:0.75rem; margin-top:5px; color:#e2e8f0;">
-      ${item.racha ? 'Racha fuerte: ' : 'Constante: '} ${item.salidasTotal} salidas en el turno.
-    </p>
+    <p class="polla-motivo">${item.racha ? 'Racha fuerte: ' : 'Activo: '}${item.salidas15d} salidas en el turno.</p>
   `;
   return card;
 }
 
-function renderizarSuperPolla(registros, fechaRefMs) {
+function renderizarSuperPolla(registros, fechaMaxMs) {
   const container = document.getElementById("super-polla-container");
   if (!container) return;
   container.innerHTML = "";
-
-  // LA CLAVE PARA EL DOMINGO: Usar la fecha real de hoy
-  const hoy = new Date();
-  const esDomingo = hoy.getUTCDay() === 0;
 
   const turnos = [
     { id: "manana", titulo: "Turno Mañana (9:00 AM a 1:00 PM)" },
@@ -132,46 +119,26 @@ function renderizarSuperPolla(registros, fechaRefMs) {
   for (const turno of turnos) {
     const bloque = document.createElement("div");
     bloque.className = "polla-turno-bloque";
-    bloque.innerHTML = `<h3 class="polla-turno-titulo" style="color: #fbbf24; margin: 15px 0 10px 0;">${turno.titulo}</h3>`;
-
-    if (turno.id === "tarde" && esDomingo) {
-      bloque.innerHTML += `<p style="color:#94a3b8; text-align:center; padding:10px;">Los domingos no hay sorteo en la tarde</p>`;
-      container.appendChild(bloque);
-      continue;
-    }
-
-    let top = evaluarTurno(registros, turno.id, fechaRefMs, 15);
-    
-    // Si no hay 6 para la tarde, buscar en 30 días
-    if (turno.id === "tarde" && top.length < 6) {
-      const extra = evaluarTurno(registros, turno.id, fechaRefMs, 30);
-      const vistos = new Set(top.map(x => x.numero));
-      for (const e of extra) {
-        if (!vistos.has(e.numero)) top.push(e);
-        if (top.length >= 6) break;
-      }
-    }
-
+    bloque.innerHTML = `<h3 class="polla-turno-titulo">${turno.titulo}</h3>`;
     const grid = document.createElement("div");
     grid.className = "polla-top6-grid";
-
-    if (top.length === 0) {
-      grid.innerHTML = `<p style="color:#94a3b8; text-align:center; width:100%;">No hay animales activos.</p>`;
-    } else {
-      top.slice(0, 6).forEach((item, i) => grid.appendChild(crearTarjeta(item, i + 1)));
-    }
+    const top = calcularSuperPolla(registros, turno.id, fechaMaxMs);
     
+    if (top.length === 0) {
+      grid.innerHTML = `<div class="sin-datos">No hay animales activos en este turno.</div>`;
+    } else {
+      top.forEach((item, i) => grid.appendChild(crearTarjetaPolla(item, i + 1)));
+    }
     bloque.appendChild(grid);
     container.appendChild(bloque);
   }
 }
 
-// ... (El resto de tu código de calcularTop3 y renderizarDashboard se mantiene igual) ...
 function calcularTop3(registros, loteriaNombre, dias, fechaReferenciaMs) {
   const limiteInferiorMs = fechaReferenciaMs - (dias - 1) * UN_DIA_MS;
   const conteo = new Map();
   for (const item of registros) {
-    if (!item || item.loteria !== loteriaNombre) continue;
+    if (item.loteria !== loteriaNombre) continue;
     if (item.fMs >= limiteInferiorMs && item.fMs <= fechaReferenciaMs) {
       const llave = `${item.info.numero}|${item.info.nombre.toLowerCase()}`;
       const actual = conteo.get(llave);
