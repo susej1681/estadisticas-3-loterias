@@ -98,14 +98,14 @@ function obtenerInfoAnimal(animalRaw) {
     return {
       nombre: nombreLimpio,
       numero: numeroExtraido || meta.numero,
-      imagen: `img/${meta.slug}.png`
+      imagen: `${meta.slug}.png`
     };
   }
 
   return {
     nombre: nombreLimpio || "Desconocido",
     numero: numeroExtraido || "--",
-    imagen: `img/${clave.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, "-")}.png`
+    imagen: `${clave.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, "-")}.png`
   };
 }
 
