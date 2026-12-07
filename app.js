@@ -235,20 +235,81 @@ function calcularSuperPollaTurno(registrosPreparados, turnoId, fechaReferenciaMs
   return candidatos.slice(0, 6);
 }
 
-function crearTarjetaPolla(item, puesto) {
+// Calcula posibles reenganches / sorpresas (3 a 7 días sin salir en el turno, con buen respaldo en 15 días)
+function calcularPosiblesSorpresasTurno(registrosPreparados, turnoId, fechaReferenciaMs) {
+  if (!Array.isArray(registrosPreparados) || Number.isNaN(fechaReferenciaMs)) return [];
+
+  const limite15DiasMs = fechaReferenciaMs - 14 * UN_DIA_MS;
+  const limite3DiasMs = fechaReferenciaMs - 2 * UN_DIA_MS;
+  const stats = new Map();
+
+  for (const reg of registrosPreparados) {
+    if (!reg || reg.turno !== turnoId) continue;
+    if (reg.fMs > fechaReferenciaMs || reg.fMs < limite15DiasMs) continue;
+
+    const key = `${reg.info.numero}|${reg.info.nombre.toLowerCase()}`;
+    if (!stats.has(key)) {
+      stats.set(key, {
+        nombre: reg.info.nombre,
+        numero: reg.info.numero,
+        imagen: reg.info.imagen,
+        salidas3d: 0,
+        salidas15d: 0,
+        ultimaSalidaMs: -Infinity
+      });
+    }
+
+    const entry = stats.get(key);
+    entry.salidas15d += 1;
+    if (reg.fMs >= limite3DiasMs) {
+      entry.salidas3d += 1;
+    }
+    if (reg.fMs > entry.ultimaSalidaMs) {
+      entry.ultimaSalidaMs = reg.fMs;
+    }
+  }
+
+  const sorpresas = [];
+  for (const entry of stats.values()) {
+    if (entry.salidas3d > 0 || entry.salidas15d < 2 || !Number.isFinite(entry.ultimaSalidaMs)) {
+      continue;
+    }
+
+    const diasSinSalir = Math.max(0, Math.round((fechaReferenciaMs - entry.ultimaSalidaMs) / UN_DIA_MS));
+    if (diasSinSalir >= 3 && diasSinSalir <= 7) {
+      sorpresas.push({
+        ...entry,
+        diasSinSalir,
+        rachaFuerte3d: false,
+        score: Number((entry.salidas15d * 1.5 + (8 - diasSinSalir) * 0.5).toFixed(2)),
+        motivo: `Posible reenganche: ${entry.salidas15d} salidas en 15 días y lleva ${diasSinSalir}d sin caer en este turno.`
+      });
+    }
+  }
+
+  sorpresas.sort((a, b) => {
+    if (b.salidas15d !== a.salidas15d) return b.salidas15d - a.salidas15d;
+    if (a.diasSinSalir !== b.diasSinSalir) return a.diasSinSalir - b.diasSinSalir;
+    return Number(a.numero) - Number(b.numero);
+  });
+
+  return sorpresas.slice(0, 3);
+}
+
+function crearTarjetaPolla(item, puesto, esSorpresa = false) {
   const card = document.createElement("article");
-  card.className = `polla-card ${item.rachaFuerte3d ? "racha-alta" : ""}`;
+  card.className = `polla-card ${item.rachaFuerte3d ? "racha-alta" : ""} ${esSorpresa ? "polla-sorpresa" : ""}`.trim();
 
   const topRow = document.createElement("div");
   topRow.className = "polla-card-top";
 
   const rankBadge = document.createElement("span");
   rankBadge.className = "polla-rank";
-  rankBadge.textContent = `#${puesto}`;
+  rankBadge.textContent = esSorpresa ? `SORPRESA #${puesto}` : `#${puesto}`;
 
   const scoreBadge = document.createElement("span");
   scoreBadge.className = "polla-score";
-  scoreBadge.textContent = `PTS: ${item.score}`;
+  scoreBadge.textContent = esSorpresa ? `${item.diasSinSalir}D SIN SALIR` : `PTS: ${item.score}`;
 
   topRow.append(rankBadge, scoreBadge);
 
@@ -295,7 +356,7 @@ function renderizarSuperPolla(registrosPreparados, fechaMaxMs) {
   if (!contenedor) return;
   contenedor.innerHTML = "";
 
-  if (registrosPreparados.length === 0) {
+  if (!Array.isArray(registrosPreparados) || registrosPreparados.length === 0 || Number.isNaN(fechaMaxMs)) {
     contenedor.innerHTML = `<p class="vacio-msg">Sin datos suficientes para calcular Super Polla Inteligente.</p>`;
     return;
   }
@@ -329,11 +390,32 @@ function renderizarSuperPolla(registrosPreparados, fechaMaxMs) {
       gridTop6.appendChild(vacio);
     } else {
       top6.forEach((item, idx) => {
-        gridTop6.appendChild(crearTarjetaPolla(item, idx + 1));
+        gridTop6.appendChild(crearTarjetaPolla(item, idx + 1, false));
       });
     }
 
     seccionTurno.appendChild(gridTop6);
+
+    const sorpresas = calcularPosiblesSorpresasTurno(registrosPreparados, turno.id, fechaMaxMs);
+    if (sorpresas.length > 0) {
+      const subBloqueSorpresa = document.createElement("div");
+      subBloqueSorpresa.className = "polla-sorpresa-bloque";
+
+      const tituloSorpresa = document.createElement("h4");
+      tituloSorpresa.className = "polla-sorpresa-titulo";
+      tituloSorpresa.textContent = "Posible sorpresa / Reenganche (3 a 7 días sin salir)";
+      subBloqueSorpresa.appendChild(tituloSorpresa);
+
+      const gridSorpresa = document.createElement("div");
+      gridSorpresa.className = "polla-top6-grid";
+      sorpresas.forEach((item, idx) => {
+        gridSorpresa.appendChild(crearTarjetaPolla(item, idx + 1, true));
+      });
+
+      subBloqueSorpresa.appendChild(gridSorpresa);
+      seccionTurno.appendChild(subBloqueSorpresa);
+    }
+
     contenedor.appendChild(seccionTurno);
   }
 }
