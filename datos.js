@@ -1233,6 +1233,8 @@ const resultados = [
   { fecha: "2026-12-07", loteria: "Lotto Activo", animal: "Pescado (33)", hora: "3:00 PM" },
   { fecha: "2026-12-07", loteria: "Lotto Activo", animal: "Pavo (17)", hora: "4:00 PM" },
   { fecha: "2026-12-07", loteria: "Lotto Activo", animal: "Alacrán (04)", hora: "5:00 PM" },
+  { fecha: "2026-12-07", loteria: "Lotto Activo", animal: "Iguana (24)", hora: "6:00 PM" },
+  { fecha: "2026-12-07", loteria: "Lotto Activo", animal: "Gallo (21)", hora: "7:00 PM" },
   { fecha: "2026-12-07", loteria: "Granjita", animal: "Venado (34)", hora: "8:00 AM" },
   { fecha: "2026-12-07", loteria: "Granjita", animal: "Cochino (20)", hora: "9:00 AM" },
   { fecha: "2026-12-07", loteria: "Granjita", animal: "Perico (07)", hora: "10:00 AM" },
@@ -1242,6 +1244,9 @@ const resultados = [
   { fecha: "2026-12-07", loteria: "Granjita", animal: "Carnero (01)", hora: "2:00 PM" },
   { fecha: "2026-12-07", loteria: "Granjita", animal: "Gato (11)", hora: "3:00 PM" },
   { fecha: "2026-12-07", loteria: "Granjita", animal: "Culebra (36)", hora: "4:00 PM" },
+  { fecha: "2026-12-07", loteria: "Granjita", animal: "Mono (13)", hora: "5:00 PM" },
+  { fecha: "2026-12-07", loteria: "Granjita", animal: "Rana (06)", hora: "6:00 PM" },
+  { fecha: "2026-12-07", loteria: "Granjita", animal: "Ratón (08)", hora: "7:00 PM" },
   { fecha: "2026-12-07", loteria: "Ruleta Activa", animal: "Gato (11)", hora: "9:00 AM" },
   { fecha: "2026-12-07", loteria: "Ruleta Activa", animal: "Iguana (24)", hora: "10:00 AM" },
   { fecha: "2026-12-07", loteria: "Ruleta Activa", animal: "Ratón (08)", hora: "11:00 AM" },
@@ -1249,5 +1254,8 @@ const resultados = [
   { fecha: "2026-12-07", loteria: "Ruleta Activa", animal: "Chivo (19)", hora: "1:00 PM" },
   { fecha: "2026-12-07", loteria: "Ruleta Activa", animal: "Alacrán (04)", hora: "2:00 PM" },
   { fecha: "2026-12-07", loteria: "Ruleta Activa", animal: "Oso (16)", hora: "3:00 PM" },
-  { fecha: "2026-12-07", loteria: "Ruleta Activa", animal: "León (05)", hora: "4:00 PM" }
+  { fecha: "2026-12-07", loteria: "Ruleta Activa", animal: "León (05)", hora: "4:00 PM" },
+  { fecha: "2026-12-07", loteria: "Ruleta Activa", animal: "Zorro (15)", hora: "5:00 PM" },
+  { fecha: "2026-12-07", loteria: "Ruleta Activa", animal: "Lapa (31)", hora: "6:00 PM" },
+  { fecha: "2026-12-07", loteria: "Ruleta Activa", animal: "Gallo (21)", hora: "7:00 PM" }
 ];
