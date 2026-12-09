@@ -1259,5 +1259,19 @@ const resultados = [
   { fecha: "2026-12-07", loteria: "Ruleta Activa", animal: "Lapa (31)", hora: "6:00 PM" },
   { fecha: "2026-12-07", loteria: "Ruleta Activa", animal: "Gallo (21)", hora: "7:00 PM" },
   { fecha: "2026-12-08", loteria: "Lotto Activo", animal: "Cebra (23)", hora: "8:00 AM" },
-  { fecha: "2026-12-08", loteria: "Granjita", animal: "Perico (07)", hora: "8:00 AM" }
+  { fecha: "2026-12-08", loteria: "Lotto Activo", animal: "Oso (16)", hora: "9:00 AM" },
+  { fecha: "2026-12-08", loteria: "Lotto Activo", animal: "Vaca (26)", hora: "10:00 AM" },
+  { fecha: "2026-12-08", loteria: "Lotto Activo", animal: "Zorro (15)", hora: "11:00 AM" },
+  { fecha: "2026-12-08", loteria: "Lotto Activo", animal: "Ratón (08)", hora: "12:00 PM" },
+  { fecha: "2026-12-08", loteria: "Lotto Activo", animal: "Venado (34)", hora: "1:00 PM" },
+  { fecha: "2026-12-08", loteria: "Granjita", animal: "Perico (07)", hora: "8:00 AM" },
+  { fecha: "2026-12-08", loteria: "Granjita", animal: "Ardilla (32)", hora: "9:00 AM" },
+  { fecha: "2026-12-08", loteria: "Granjita", animal: "Ballena (00)", hora: "10:00 AM" },
+  { fecha: "2026-12-08", loteria: "Granjita", animal: "Alacrán (04)", hora: "11:00 AM" },
+  { fecha: "2026-12-08", loteria: "Granjita", animal: "Pescado (33)", hora: "12:00 PM" },
+  { fecha: "2026-12-08", loteria: "Granjita", animal: "Alacrán (04)", hora: "1:00 PM" },
+  { fecha: "2026-12-08", loteria: "Ruleta Activa", animal: "Águila (09)", hora: "9:00 AM" },
+  { fecha: "2026-12-08", loteria: "Ruleta Activa", animal: "Iguana (24)", hora: "10:00 AM" },
+  { fecha: "2026-12-08", loteria: "Ruleta Activa", animal: "Jirafa (35)", hora: "11:00 AM" },
+  { fecha: "2026-12-08", loteria: "Ruleta Activa", animal: "Carnero (01)", hora: "12:00 PM" }
 ];
