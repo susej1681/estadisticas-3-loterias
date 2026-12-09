@@ -1257,5 +1257,7 @@ const resultados = [
   { fecha: "2026-12-07", loteria: "Ruleta Activa", animal: "León (05)", hora: "4:00 PM" },
   { fecha: "2026-12-07", loteria: "Ruleta Activa", animal: "Zorro (15)", hora: "5:00 PM" },
   { fecha: "2026-12-07", loteria: "Ruleta Activa", animal: "Lapa (31)", hora: "6:00 PM" },
-  { fecha: "2026-12-07", loteria: "Ruleta Activa", animal: "Gallo (21)", hora: "7:00 PM" }
+  { fecha: "2026-12-07", loteria: "Ruleta Activa", animal: "Gallo (21)", hora: "7:00 PM" },
+  { fecha: "2026-12-08", loteria: "Lotto Activo", animal: "Cebra (23)", hora: "8:00 AM" },
+  { fecha: "2026-12-08", loteria: "Granjita", animal: "Perico (07)", hora: "8:00 AM" }
 ];
