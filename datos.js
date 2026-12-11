@@ -1327,5 +1327,22 @@ const resultados = [
   { fecha: "2026-12-09", loteria: "Ruleta Activa", animal: "Burro (18)", hora: "4:00 PM" },
   { fecha: "2026-12-09", loteria: "Ruleta Activa", animal: "Ballena (00)", hora: "5:00 PM" },
   { fecha: "2026-12-09", loteria: "Ruleta Activa", animal: "Venado (34)", hora: "6:00 PM" },
-  { fecha: "2026-12-09", loteria: "Ruleta Activa", animal: "Caimán (30)", hora: "7:00 PM" }
+  { fecha: "2026-12-09", loteria: "Ruleta Activa", animal: "Caimán (30)", hora: "7:00 PM" },
+  { fecha: "2026-12-10", loteria: "Lotto Activo", animal: "Caimán (30)", hora: "8:00 AM" },
+  { fecha: "2026-12-10", loteria: "Lotto Activo", animal: "Mono (13)", hora: "9:00 AM" },
+  { fecha: "2026-12-10", loteria: "Lotto Activo", animal: "Toro (02)", hora: "10:00 AM" },
+  { fecha: "2026-12-10", loteria: "Lotto Activo", animal: "Gato (11)", hora: "11:00 AM" },
+  { fecha: "2026-12-10", loteria: "Lotto Activo", animal: "Gallina (25)", hora: "12:00 PM" },
+  { fecha: "2026-12-10", loteria: "Lotto Activo", animal: "Jirafa (35)", hora: "1:00 PM" },
+  { fecha: "2026-12-10", loteria: "Granjita", animal: "Ballena (00)", hora: "8:00 AM" },
+  { fecha: "2026-12-10", loteria: "Granjita", animal: "Zorro (15)", hora: "9:00 AM" },
+  { fecha: "2026-12-10", loteria: "Granjita", animal: "Pescado (33)", hora: "10:00 AM" },
+  { fecha: "2026-12-10", loteria: "Granjita", animal: "Iguana (24)", hora: "11:00 AM" },
+  { fecha: "2026-12-10", loteria: "Granjita", animal: "Toro (02)", hora: "12:00 PM" },
+  { fecha: "2026-12-10", loteria: "Granjita", animal: "Culebra (36)", hora: "1:00 PM" },
+  { fecha: "2026-12-10", loteria: "Ruleta Activa", animal: "Paloma (14)", hora: "9:00 AM" },
+  { fecha: "2026-12-10", loteria: "Ruleta Activa", animal: "Tigre (10)", hora: "10:00 AM" },
+  { fecha: "2026-12-10", loteria: "Ruleta Activa", animal: "Jirafa (35)", hora: "11:00 AM" },
+  { fecha: "2026-12-10", loteria: "Ruleta Activa", animal: "Gallina (25)", hora: "12:00 PM" },
+  { fecha: "2026-12-10", loteria: "Ruleta Activa", animal: "Caimán (30)", hora: "1:00 PM" }
 ];
