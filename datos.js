@@ -1575,7 +1575,16 @@ const resultados = [
   { fecha: "2026-12-16", loteria: "Ruleta Activa", animal: "Ciempiés (03)", hora: "7:00 PM" },
   { fecha: "2026-12-17", loteria: "Lotto Activo", animal: "Pescado (33)", hora: "8:00 AM" },
   { fecha: "2026-12-17", loteria: "Lotto Activo", animal: "Venado (34)", hora: "9:00 AM" },
+  { fecha: "2026-12-17", loteria: "Lotto Activo", animal: "Ardilla (32)", hora: "10:00 AM" },
+  { fecha: "2026-12-17", loteria: "Lotto Activo", animal: "Ciempiés (03)", hora: "11:00 AM" },
+  { fecha: "2026-12-17", loteria: "Lotto Activo", animal: "Paloma (14)", hora: "12:00 PM" },
   { fecha: "2026-12-17", loteria: "Granjita", animal: "Ciempiés (03)", hora: "8:00 AM" },
   { fecha: "2026-12-17", loteria: "Granjita", animal: "Zorro (15)", hora: "9:00 AM" },
-  { fecha: "2026-12-17", loteria: "Ruleta Activa", animal: "Gallina (25)", hora: "9:00 AM" }
+  { fecha: "2026-12-17", loteria: "Granjita", animal: "Delfín (0)", hora: "10:00 AM" },
+  { fecha: "2026-12-17", loteria: "Granjita", animal: "Paloma (14)", hora: "11:00 AM" },
+  { fecha: "2026-12-17", loteria: "Granjita", animal: "Ardilla (32)", hora: "12:00 PM" },
+  { fecha: "2026-12-17", loteria: "Ruleta Activa", animal: "Gallina (25)", hora: "9:00 AM" },
+  { fecha: "2026-12-17", loteria: "Ruleta Activa", animal: "Zamuro (28)", hora: "10:00 AM" },
+  { fecha: "2026-12-17", loteria: "Ruleta Activa", animal: "Carnero (01)", hora: "11:00 AM" },
+  { fecha: "2026-12-17", loteria: "Ruleta Activa", animal: "Chivo (19)", hora: "12:00 PM" }
 ];
